@@ -119,17 +119,10 @@ export const certifications = [
     },
     {
         id: 3,
-        title: "ServiceNow Administration Fundamentals",
+        title: "Certified Application Developer",
         issuer: "ServiceNow",
         date: "2026",
-        url: "https://learning.servicenow.com/x_snc_nl_lxp_recog_ShareOnSocialMedia.do?lxp_sys_id=0a7c69ed47533a9895898641026d43c2&lxp_type=achievement",
-    },
-    {
-        id: 4,
-        title: "Preparing for Your Associate Cloud Engineer",
-        issuer: "Google Cloud",
-        date: "2026",
-        url: "https://www.skills.google/public_profiles/fd01468c-68b1-4538-854d-4c0e559ca9aa/badges/22762280?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share",
+        url: "https://lnkd.in/p/dp8Vb8qJ",
     },
     {
         id: 5,
