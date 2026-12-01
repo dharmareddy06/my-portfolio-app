@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Lato } from "next/font/google";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   },
 };
 
-import Preloader from "@/components/Preloader";
+const lato = Lato({ subsets: ["latin"], weight: ["400", "700", "900"] });
 
 export default function RootLayout({
   children,
@@ -33,9 +34,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={lato.className}>
       <body>
-        <Preloader />
         {children}
       </body>
     </html>

@@ -1,95 +1,44 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-
-const navItems = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Education', href: '#education' },
-  { label: 'Contact', href: '#contact' },
-];
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { navItems } from '@/data/content';
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+    const [open, setOpen] = useState(false);
+    const [active, setActive] = useState('home');
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+    useEffect(() => {
+        const onScroll = () => {
+            let current = 'home';
+            for (const [, id] of navItems) {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= 200) current = id;
+            }
+            const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+            setActive(atEnd ? 'contact' : current);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
-      // Scroll spy
-      const sections = navItems.map(item => item.href.slice(1));
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && el.getBoundingClientRect().top <= 200) {
-          setActiveSection(sections[i]);
-          break;
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleNavClick = (e: React.MouseEvent, href: string) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  return (
-    <motion.nav
-      className={`navbar ${scrolled ? 'scrolled' : ''}`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: [0.34, 1.56, 0.64, 1] }}
-    >
-      <div className="navbar-inner">
-        <a href="#" className="navbar-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          <span>DR</span>.dev
-        </a>
-
-        <ul className={`navbar-links ${mobileOpen ? 'open' : ''}`}>
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                className={activeSection === item.href.slice(1) ? 'active' : ''}
-                onClick={(e) => handleNavClick(e, item.href)}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-          <li>
-            <a
-              href="#contact"
-              className="navbar-cta"
-              onClick={(e) => handleNavClick(e, '#contact')}
-            >
-              Let&apos;s Talk
-            </a>
-          </li>
-        </ul>
-
-        <button
-          className="mobile-toggle"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle navigation"
-        >
-          <span style={mobileOpen ? { transform: 'rotate(45deg) translateY(7px)' } : {}} />
-          <span style={mobileOpen ? { opacity: 0 } : {}} />
-          <span style={mobileOpen ? { transform: 'rotate(-45deg) translateY(-7px)' } : {}} />
-        </button>
-      </div>
-    </motion.nav>
-  );
+    return (
+        <header className="navbar">
+            <nav className="container navbar-inner" aria-label="Main">
+                <button className="menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">
+                    {open ? <X /> : <Menu />}
+                </button>
+                <a href="#home" className="logo">DHARMA</a>
+                <ul className={open ? 'nav-links open' : 'nav-links'}>
+                    {navItems.map(([label, id]) => (
+                        <li key={id}>
+                            <a href={`#${id}`} className={active === id ? 'active' : undefined} onClick={() => setOpen(false)}>{label}</a>
+                        </li>
+                    ))}
+                </ul>
+                <a href="#contact" className="btn btn-primary btn-small">Hire Me</a>
+            </nav>
+        </header>
+    );
 }
